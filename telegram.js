@@ -7,7 +7,7 @@ exports.handler = async function (event) {
 
   // Maxfiy ma'lumotlarni server xotirasidan (Environment Variables) olish
   const BOT_TOKEN = process.env.BOT_TOKEN;
-  const CHAT_ID = process.env.CHAT_ID;
+  const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID;
 
   const data = JSON.parse(event.body);
 
@@ -16,7 +16,7 @@ exports.handler = async function (event) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        chat_id: CHAT_ID,
+        chat_id: ADMIN_CHAT_ID,
         text: data.message,
       }),
     });
